@@ -1,0 +1,106 @@
+@define-color background #1b2131;
+@define-color foreground #cfd5e7;
+@define-color cursor #94a0c2;
+@define-color black #2e364d;
+@define-color red #ed6677;
+@define-color green #6ead47;
+@define-color yellow #c68c2e;
+@define-color blue #5a9bec;
+@define-color magenta #c36ee7;
+@define-color cyan #33acac;
+@define-color white #94a0c2;
+@define-color brightBlack #4f5a7b;
+@define-color brightRed #f58993;
+@define-color brightGreen #7fc453;
+@define-color brightYellow #dfa13e;
+@define-color brightBlue #7cb1f5;
+@define-color brightMagenta #d18fef;
+@define-color brightCyan #3dc4c4;
+@define-color brightWhite #c2cae0;
+
+*{
+	font-family: Noto Sans, Hack Nerd Font Propo, monospace;
+	font-size: 14px;
+}
+
+window#waybar {
+	background-color: @background;
+	color:            @foreground;
+
+
+}
+
+button {
+	/* Use box-shadow instead of border so the text isn't offset */
+	box-shadow: inset 0 -3px transparent;
+	/* Avoid rounded borders under each button name */
+	border: none;
+	border-radius: 0;
+}
+
+#workspaces button {
+	padding: 0 5px;
+	color: @foreground;
+}
+
+#workspaces button.active{
+	background-color: @blue;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#mpd {
+    padding: 0 5px;
+    color: #cfd5e7;
+}
+
+#network{
+	background-color: @background;
+	color: @blue;
+	font-weight: 700;
+}
+
+#memory{
+	background-color: @background;
+	color: @green;
+	font-weight: 700;
+}
+
+#pulseaudio {
+	background-color: @background;
+	color: @yellow;
+	font-weight: 700;
+}
+
+#cpu{
+	background-color: @background;
+	color: @red;
+	font-weight: 700;
+}
+
+#clock{
+	background-color: @background;
+	font-weight: 700;
+	
+}
+
+#mpd{
+	background-color: @background;
+	color: @magenta;
+	font-weight: 700;
+	
+}
