@@ -1,6 +1,4 @@
 autoload -U colors && colors	# Load colors
-PS1="%B%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[green]%}@%{$fg[blue]%}%M %{$fg[magenta]%}%~%{$fg[red]%}]%{$reset_color%}$%b "
-
 # Lines configured by zsh-newuser-install
 HISTFILE=~/.config/zsh/histfile
 HISTSIZE=1000000
@@ -30,5 +28,24 @@ if [ -f ${ZDOTDIR:-~}/.antidote/antidote.zsh ]; then
 	source ${ZDOTDIR:-~}/.antidote/antidote.zsh
 	antidote load
 fi
+
+
+autoload -Uz vcs_info
+setopt prompt_subst
+precmd() { vcs_info
+    zstyle ':vcs_info:git:*' formats '%b'
+    	if [[ -z ${vcs_info_msg_0_} ]]; then
+        	# Oh hey, nothing from vcs_info, so we got more space.
+        	# Let's print a longer part of $PWD...
+            PS1="%B%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[green]%}@%{$fg[blue]%}%M %{$fg[magenta]%}%~%{$fg[red]%}]%{$reset_color%}$%b "
+    	else
+        	# vcs_info found something, that needs space. So a shorter $PWD
+        	# makes sense.
+            PS1="%B%{$fg[red]%}[%{$fg[yellow]%}%n%{$fg[green]%}@%{$fg[blue]%}%M %{$fg[magenta]%}%~%{$fg[red]%}] %{$fg[green]%}(${vcs_info_msg_0_})%{$reset_color%} $%b "
+    	fi
+}
+export RPROMPT='%t'
+
 export EDITOR=/usr/bin/nvim
+export PATH="$HOME/.emacs.d/bin:$PATH"
 . ~/.aliasrc
